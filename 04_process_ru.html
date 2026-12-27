@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>04. Как выполнялась работа</title><style>body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#1d2a35;line-height:1.65;background:#f5f7f8}
+.nav{background:#0f2a43;color:#fff;padding:12px 20px;font-size:15px}.nav a{color:#ffd27a;text-decoration:none;margin:0 4px}
+main{max-width:960px;margin:24px auto;background:#fff;padding:28px 36px;border:1px solid #dfe5ea;border-radius:12px}
+h1,h2,h3{color:#0f2a43;line-height:1.25}h1{font-size:30px}h2{margin-top:32px;border-bottom:1px solid #e6ebef;padding-bottom:6px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}th,td{border:1px solid #d6dee4;padding:8px 10px;vertical-align:top;text-align:left}th{background:#eef3f7}
+pre{background:#f1f4f6;padding:14px;overflow:auto;border-radius:8px;font-size:13px}code{font-family:ui-monospace,Menlo,Consolas,monospace}
+@media(max-width:640px){main{margin:0;padding:18px;border-radius:0;border:0}table{display:block;overflow-x:auto}}</style></head><body><nav class="nav"><a href="index.html">Прототип страницы Everett</a> · <a href="01_site_structure_seo.html">01. Структура сайта</a> · <a href="03_scaling_50_cities.html">03. План на 50 городов</a> · <a href="04_process_ru.html">04. Как выполнялась работа</a></nav><main><h1>Как выполнялось тестовое задание «Мультисайт»</h1>
+<p>Кандидат: Юрий Горбачев. Дата: 27.12.2026.
+Задание: SEO-структура сайта encorerestore.com, прототип страницы «Water Damage Restoration in Everett, WA» на английском и план масштабирования на 50 городов Western Washington.</p>
+<p>Сразу о способе работы: материалы подготовлены с помощью ИИ-агентов по моей постановке задачи. Я определяю структуру, проверяю факты по сайту компании и принимаю результат. Так же я работаю в своих проектах с Cursor и GitHub.</p>
+<h2>1. Этапы</h2>
+<ol>
+<li>Изучил текущий сайт: главную, страницы услуг, хаб Everett, существующую страницу Everett / Water Damage Restoration, три проекта в Everett, контакты с офисами, блог, sitemap и robots.txt.</li>
+<li>Выписал факты о компании, которые можно использовать, и противоречия между страницами.</li>
+<li>Спроектировал структуру сайта: услуги, округа, города, проекты, доверие, AI-ответы.</li>
+<li>Собрал прототип страницы Everett / Water Damage Restoration: структура блоков, тексты на американском английском, разметка Schema.org.</li>
+<li>Составил план на 50 городов: что общее, что уникальное, как не получить doorway-страницы.</li>
+<li>Проверил прототип: открытие в браузере, мобильная ширина, валидность JSON-LD, работа FAQ и формы без отправки данных.</li>
+</ol>
+<h2>2. Что исследовалось на encorerestore.com</h2>
+<table>
+<thead>
+<tr>
+<th>Страница</th>
+<th>Что взял</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Главная</td>
+<td>Позиционирование 24/7 в Seattle и Western Washington, 5 округов, 56 населённых пунктов, 5 офисов, гарантия прибытия за 30 минут, 4 шага работы, отзывы, FAQ</td>
+</tr>
+<tr>
+<td>Water Damage Restoration</td>
+<td>Этапы extraction, structural drying, подготовка к ремонту</td>
+</tr>
+<tr>
+<td>Хаб Everett</td>
+<td>Семейная компания, не франшиза, с 2015 года; бесплатная первичная оценка; склад содержимого в Arlington; формулировки про страховку</td>
+</tr>
+<tr>
+<td>Everett / Water Damage Restoration</td>
+<td>Текущий текст под целевой запрос: причины, процесс, скрытая влага, сроки сушки около 3–5 дней, доступ в downtown Everett, FAQ</td>
+</tr>
+<tr>
+<td>Проекты в Everett</td>
+<td>Sewage под баром (98201, октябрь–ноябрь 2026), удаление непригодного содержимого, реконструкция многоквартирного дома после протечки</td>
+</tr>
+<tr>
+<td>Контакты</td>
+<td>Адреса 5 офисов, главный офис и склад в Arlington</td>
+</tr>
+<tr>
+<td>sitemap-0.xml</td>
+<td>211 URL, неравномерное покрытие «город + услуга»</td>
+</tr>
+<tr>
+<td>robots.txt</td>
+<td>AI-роботы разрешены; llms.txt отсутствует</td>
+</tr>
+</tbody>
+</table>
+<h2>3. Решения по архитектуре и почему</h2>
+<ul>
+<li><strong>Сохранить текущие локальные URL</strong> /service-areas/<city>/<service>/. Они уже логичны, и смена адресов без необходимости создаёт риск потери позиций.</li>
+<li><strong>Разделить хаб города и страницу «город + услуга».</strong> Хаб Everett отвечает на общий запрос, страница water damage отвечает на «water damage restoration Everett WA». Так страницы не конкурируют.</li>
+<li><strong>Добавить хаб /service-areas/.</strong> Сейчас этот адрес отдаёт 404, а города перечислены только списком.</li>
+<li><strong>Добавить страницу фактов о компании и llms.txt.</strong> AI-системам проще брать факты из одного места, где они совпадают с остальным сайтом.</li>
+<li><strong>Связать проекты с локальными страницами.</strong> Проекты в Everett с датами и ZIP — самое сильное доказательство опыта в городе.</li>
+</ul>
+<h2>4. Решения по CRO</h2>
+<ul>
+<li>Пользователь с протечкой чаще заходит с телефона и хочет позвонить. Поэтому телефон в шапке и закреплённая кнопка звонка внизу на мобильном.</li>
+<li>Первый экран сразу отвечает: работаем в Everett, 24/7, гарантия прибытия за 30 минут, первичная оценка бесплатна.</li>
+<li>Блок «что сделать до приезда» снижает тревогу и показывает компетентность.</li>
+<li>Форма короткая, с отметкой «срочно». В прототипе форма ничего не отправляет.</li>
+<li>Страховка объяснена честно: компания документирует ущерб и работает с adjuster, покрытие определяет страховщик. На сайте есть и более жёсткое обещание «$0 out of pocket». В прототипе использована осторожная формулировка; окончательную должна утвердить компания.</li>
+</ul>
+<h2>5. Решения по GEO (AI-ответы)</h2>
+<ul>
+<li>Прямой ответ в первых предложениях страницы: кто, что, где, когда, как связаться.</li>
+<li>FAQ в формулировках реальных вопросов.</li>
+<li>Разметка Service с areaServed Everett и Snohomish County, BreadcrumbList, FAQPage, связь с организацией через @id.</li>
+<li>Одинаковые факты на странице и в разметке.</li>
+<li>Местные проверяемые детали: проекты в Everett 98201, ZIP-коды Everett.</li>
+</ul>
+<h2>6. Ограничения</h2>
+<ul>
+<li>Нет доступа к аналитике, Search Console и данным о звонках компании, поэтому выводы о спросе сделаны по структуре сайта, а не по цифрам.</li>
+<li>Местные особенности Everett взяты из общеизвестной географии (окружной центр Snohomish County, расположение между Puget Sound и рекой Snohomish, ZIP 98201, 98203, 98204) и из проектов на сайте. Перед публикацией их стоит проверить у компании.</li>
+<li>Фотографии в прототипе не используются с сайта компании, чтобы не копировать её материалы: вместо них графические блоки.</li>
+<li>Сертификаты сотрудников, рейтинги и количество выполненных работ не указаны, потому что сайт их не приводит.</li>
+</ul></main></body></html>

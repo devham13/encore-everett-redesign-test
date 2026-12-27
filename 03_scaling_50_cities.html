@@ -1,0 +1,180 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>03. План масштабирования на 50 городов</title><style>body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:#1d2a35;line-height:1.65;background:#f5f7f8}
+.nav{background:#0f2a43;color:#fff;padding:12px 20px;font-size:15px}.nav a{color:#ffd27a;text-decoration:none;margin:0 4px}
+main{max-width:960px;margin:24px auto;background:#fff;padding:28px 36px;border:1px solid #dfe5ea;border-radius:12px}
+h1,h2,h3{color:#0f2a43;line-height:1.25}h1{font-size:30px}h2{margin-top:32px;border-bottom:1px solid #e6ebef;padding-bottom:6px}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:15px}th,td{border:1px solid #d6dee4;padding:8px 10px;vertical-align:top;text-align:left}th{background:#eef3f7}
+pre{background:#f1f4f6;padding:14px;overflow:auto;border-radius:8px;font-size:13px}code{font-family:ui-monospace,Menlo,Consolas,monospace}
+@media(max-width:640px){main{margin:0;padding:18px;border-radius:0;border:0}table{display:block;overflow-x:auto}}</style></head><body><nav class="nav"><a href="index.html">Прототип страницы Everett</a> · <a href="01_site_structure_seo.html">01. Структура сайта</a> · <a href="03_scaling_50_cities.html">03. План на 50 городов</a> · <a href="04_process_ru.html">04. Как выполнялась работа</a></nav><main><h1>План масштабирования шаблона на 50 городов Western Washington</h1>
+<p>Тестовое задание «Мультисайт». Подготовлено 27.12.2026.
+Шаблон: прототип страницы «Water Damage Restoration in Everett, WA» (index.html).
+Структура сайта: 01_site_structure_seo.md.</p>
+<h2>1. Список 50 городов</h2>
+<p>Источник списка: 56 населённых пунктов, которые сам сайт называет зоной обслуживания (главная и контакты). Из 56 выбраны 50. Не включены Index, Bow, Woodway, Lyman, Nooksack и Whidbey Island: это небольшие населённые пункты или остров целиком, их лучше оставить разделами на хабе округа, пока нет местных проектов. Everett входит в список как эталон.</p>
+<table>
+<thead>
+<tr>
+<th>Округ</th>
+<th>Города</th>
+<th>Кол-во</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Snohomish</td>
+<td>Everett, Arlington, Marysville, Lake Stevens, Lynnwood, Edmonds, Mukilteo, Mill Creek, Bothell, Mountlake Terrace, Monroe, Snohomish, Stanwood, Sultan, Granite Falls, Brier, Gold Bar, Darrington</td>
+<td>18</td>
+</tr>
+<tr>
+<td>Island</td>
+<td>Oak Harbor, Camano Island</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Skagit</td>
+<td>Mount Vernon, Burlington, Anacortes, Sedro-Woolley, La Conner, Concrete</td>
+<td>6</td>
+</tr>
+<tr>
+<td>King</td>
+<td>Seattle, Bellevue, Kirkland, Redmond, Kent, Shoreline, Issaquah, Sammamish, Woodinville, Kenmore, Lake Forest Park, Mercer Island, Newcastle, Maple Valley, Snoqualmie, North Bend, Pacific</td>
+<td>17</td>
+</tr>
+<tr>
+<td>Whatcom</td>
+<td>Bellingham, Ferndale, Lynden, Blaine, Birch Bay, Everson, Sumas</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Итого</td>
+<td></td>
+<td>50</td>
+</tr>
+</tbody>
+</table>
+<p>Приоритет услуг для страниц «город + услуга»: сначала Water Damage Restoration (основной экстренный спрос), затем Mold Remediation и Fire Damage Restoration. Не каждый город получает все услуги сразу (см. раздел 4).</p>
+<h2>2. Что переиспользуется без изменений</h2>
+<ul>
+<li>Каркас страницы: шапка с телефоном, первый экран, полоса доверия, процесс, страховка, FAQ, форма, подвал, мобильная панель звонка.</li>
+<li>Дизайн-система: цвета, типографика, компоненты карточек, аккордеон FAQ.</li>
+<li>Общие факты компании из одного блока данных: 24/7 и 365 дней, гарантия прибытия за 30 минут, 5 офисов, бесплатная первичная оценка, Licensed, Bonded &amp; Insured, UBI, номер регистрации подрядчика, семейная компания с 2015 года, склад содержимого в Arlington, согласованная формулировка про страховку.</li>
+<li>Описание процесса water damage: оценка и карта влаги, согласование объёма, работа с материалами, сушка и контроль, передача на ремонт.</li>
+<li>Общие правила безопасности до приезда бригады.</li>
+<li>Шаблон разметки Schema.org: Service, areaServed, BreadcrumbList, FAQPage.</li>
+<li>Форма заявки и события аналитики.</li>
+</ul>
+<h2>3. Что уникализируется для каждого города</h2>
+<table>
+<thead>
+<tr>
+<th>Блок</th>
+<th>Источник уникальных данных</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Первый экран</td>
+<td>Название города и округа, ближайший офис, местные проекты</td>
+</tr>
+<tr>
+<td>«Почему вода ведёт себя так именно здесь»</td>
+<td>Тип застройки и местности: река и пойма, берег залива, склоны, острова, возраст домов, подвалы или crawl space. Только проверяемые географические факты, без выдуманной статистики</td>
+</tr>
+<tr>
+<td>Местные проекты</td>
+<td>Страницы /projects/ этого города или соседних городов округа</td>
+</tr>
+<tr>
+<td>Доступ и логистика</td>
+<td>Паром на острова, удалённые долины, плотная застройка downtown, управляющие компании многоквартирных домов</td>
+</tr>
+<tr>
+<td>Ближайший офис</td>
+<td>Arlington, Mountlake Terrace, Seattle, Bellevue или Bellingham, по данным страницы контактов</td>
+</tr>
+<tr>
+<td>Соседние города</td>
+<td>3–5 соседних городов того же округа, у которых есть свои страницы</td>
+</tr>
+<tr>
+<td>FAQ</td>
+<td>2–3 вопроса из местных условий плюс общие вопросы услуги</td>
+</tr>
+<tr>
+<td>Title, description, H1</td>
+<td>Город, округ, услуга; формулировки разные, но без кликбейта</td>
+</tr>
+<tr>
+<td>Фото</td>
+<td>Фото проектов в этом городе, если они есть; иначе фото услуги без подписи, будто это местный объект</td>
+</tr>
+</tbody>
+</table>
+<h3>Примеры местной специфики (проверяемые факты географии)</h3>
+<ul>
+<li><strong>Everett</strong>: окружной центр Snohomish County, на полуострове между Puget Sound и рекой Snohomish; низины у реки и старый жилой фонд рядом с downtown; многоквартирные дома и коммерческие помещения.</li>
+<li><strong>Stanwood / Camano Island</strong>: устье реки Stillaguamish, низинные участки; Camano связан с материком мостом.</li>
+<li><strong>Oak Harbor / Whidbey Island</strong>: остров, доставка оборудования зависит от моста или парома.</li>
+<li><strong>Snoqualmie / North Bend</strong>: долина реки Snoqualmie, сезонные подъёмы воды.</li>
+<li><strong>Seattle</strong>: много домов с подвалами, плотная застройка, парковка и доступ для оборудования.</li>
+<li><strong>Mount Vernon / Burlington</strong>: долина реки Skagit, сельскохозяйственные низины.</li>
+<li><strong>Bellingham</strong>: Whatcom County, ближайший офис в Bellingham.</li>
+</ul>
+<p>Эти особенности нужно проверить редактором перед публикацией. Нельзя приписывать городу статистику затоплений, число вызовов или «самые частые причины», если у компании нет таких данных.</p>
+<h2>4. Уровни страниц: как не плодить тонкие страницы</h2>
+<table>
+<thead>
+<tr>
+<th>Уровень</th>
+<th>Условие</th>
+<th>Что публикуем</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>Есть 2+ проекта компании в городе или рядом, есть местные особенности и ближайший офис</td>
+<td>Полная страница «город + услуга» по шаблону Everett</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Есть 1 проект в округе или город крупный, но местных проектов нет</td>
+<td>Страница «город + услуга» короче: местный блок, процесс, страховка, проекты округа, FAQ</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Малый город без местных данных</td>
+<td>Город остаётся разделом на хабе округа, отдельной страницы услуги нет</td>
+</tr>
+</tbody>
+</table>
+<p>Правило: страница уровня A или B должна содержать минимум три уникальных элемента из раздела 3. Если их меньше, страница не публикуется.</p>
+<p>Порядок запуска:
+1. Эталон: Everett / Water Damage Restoration.
+2. Волна 1 (около 10 городов): города, где уже есть проекты и локальные страницы: Arlington, Marysville, Lynnwood, Everett, Seattle, Bellevue, Bellingham, Mount Vernon, Bothell, Kirkland.
+3. Волна 2: остальные города уровня A и B.
+4. Волна 3: mold и fire для городов, где water-страница уже показала спрос в Search Console.</p>
+<h2>5. Защита от doorway и thin content</h2>
+<ol>
+<li><strong>Нет страниц, которые отличаются только названием города.</strong> Проверка: если убрать название города и страница становится неотличима от соседней, она не публикуется.</li>
+<li><strong>Порог уникальности.</strong> Доля текста, уникального для города (местные блоки, проекты, FAQ), не меньше примерно 30–40% основного текста. Проверять сравнением страниц между собой.</li>
+<li><strong>Реальная польза для местного клиента</strong>: ближайший офис, местные проекты, условия доступа, что сообщить диспетчеру.</li>
+<li><strong>Никаких выдуманных местных фактов, отзывов и цифр.</strong></li>
+<li><strong>Индексация по готовности.</strong> Страницы уровня C не создаются. Черновики закрыты noindex до проверки редактором.</li>
+<li><strong>Перелинковка по смыслу</strong>: соседние города, округ, услуга, проекты. Нет блоков со ссылками на все 50 городов на каждой странице.</li>
+<li><strong>Мониторинг после публикации</strong>: Search Console (показы, клики, страницы в статусе «Crawled – currently not indexed» или «Duplicate»), поведение на странице, звонки и заявки по городу. Страницы без показов и пользы через 2–3 месяца пересматриваются или объединяются с хабом округа.</li>
+</ol>
+<h2>6. Производство</h2>
+<ol>
+<li><strong>Таблица данных городов</strong> (Google Sheets): город, округ, уровень, ближайший офис, ZIP, местные особенности с источником, ссылки на проекты, соседние города, статус проверки.</li>
+<li><strong>Шаблон</strong> с полями подстановки и обязательными уникальными блоками.</li>
+<li><strong>ИИ-агент</strong> готовит черновик местного блока и FAQ по таблице данных и страницам проектов. Он не придумывает факты: если данных нет, поле остаётся пустым и страница уходит на уровень ниже.</li>
+<li><strong>Редактор</strong> проверяет факты, уникальность и естественность английского текста.</li>
+<li><strong>Публикация</strong> партиями по 5–10 страниц, затем проверка индексации и заявок.</li>
+</ol>
+<h2>7. Аналитика</h2>
+<ul>
+<li>Отдельные события: клик по телефону, отправка формы, клик по «срочной» кнопке, раскрытие FAQ.</li>
+<li>Параметры: город, услуга, уровень страницы, устройство.</li>
+<li>Сравнение городов: звонки и заявки на 100 визитов, доля мобильных визитов, глубина просмотра.</li>
+<li>Для AI-видимости: периодически проверять, упоминают ли ассистенты компанию по запросам вида «water damage restoration in <city> WA», и сверять факты в их ответах с сайтом.</li>
+</ul></main></body></html>
